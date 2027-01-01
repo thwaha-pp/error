@@ -1,63 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>404 - Page Not Found</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #1e3c72, #2a5298);
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 500px;
-        }
-
-        h1 {
-            font-size: 100px;
-            margin: 0;
-        }
-
-        h2 {
-            margin: 10px 0;
-            font-size: 28px;
-        }
-
-        p {
-            color: #ddd;
-            margin-bottom: 30px;
-        }
-
-        a {
-            text-decoration: none;
-            color: #fff;
-            background: #ff4b2b;
-            padding: 12px 25px;
-            border-radius: 25px;
-            transition: 0.3s;
-        }
-
-        a:hover {
-            background: #ff416c;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5ef">
+<title>404 — Page not found</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#161613;--accent:#ff500d;--edge:clamp(22px,5vw,100px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+main{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 var(--edge)}
+header,.message,button,a{display:flex;align-items:center}
+header,.message{justify-content:space-between}
+header{height:clamp(78px,11svh,124px);border-bottom:1px solid #15151046}
+.brand,button{font:600 12px/1.2 'Courier New',monospace;letter-spacing:.07em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:14px;font-size:14px}
+.brand svg{width:35px;height:35px;color:var(--accent);animation:turn 18s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+button{cursor:pointer;background:none;color:inherit;border:none;padding:10px 0;gap:10px}
+#motion span{display:grid;place-items:center;border:1px solid #16161360;border-radius:50%;width:33px;height:33px;transition:.25s}
+#motion:hover span{color:var(--paper);background:var(--ink)}
+.stage{position:relative;display:grid;place-items:center;min-height:320px}
+.numbers{position:relative;display:flex;justify-content:space-between;align-items:center;width:min(100%,141svh,1650px);aspect-ratio:3.08}
+.four{width:32.6%;height:100%;fill:var(--ink);animation:slide .85s cubic-bezier(.2,.8,.18,1) both}
+.four:last-child{--side:9%;animation-delay:.08s}
+@keyframes slide{from{opacity:0;transform:translateX(var(--side,-9%))}to{opacity:1;transform:translateX(0)}}
+#ring{position:absolute;width:40%;aspect-ratio:1;left:30%;top:50%;transform:translateY(-50%);padding:0;display:block;z-index:1;cursor:pointer}
+canvas{display:block;width:100%;height:100%}
+.message{border-top:1px solid #15151046;padding:clamp(32px,5.4svh,78px) 0 clamp(36px,6svh,96px);gap:24px}
+h1{font-size:clamp(42px,4.8vw,96px);letter-spacing:-.073em;margin:0;line-height:1;font-weight:600}
+h1 span{color:var(--accent)}
+p{color:#555550;font-size:clamp(16px,1.26vw,23px);letter-spacing:-.022em;line-height:1.5;text-wrap:balance;margin:15px 0 0}
+a{flex:none;justify-content:center;border-radius:60px;padding:0 30px;gap:23px;height:clamp(58px,4.6vw,78px);background:var(--ink);color:white;text-decoration:none;font-weight:600;font-size:clamp(16px,1.23vw,22px);letter-spacing:-.03em;transition:background .25s,color .25s}
+a svg{transition:transform .3s}
+a:hover{background:var(--accent);color:var(--ink)}
+a:hover svg{transform:translateX(-6px)}
+:focus-visible{outline:3px solid #2450db;outline-offset:5px}
+.paused .brand svg{animation-play-state:paused!important}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+ .message{flex-direction:column;align-items:flex-start;padding:34px 0 44px;gap:30px}
+ .stage{min-height:230px}
+ .brand{font-size:12px;gap:10px}.brand svg{width:29px;height:29px}
+ h1{font-size:clamp(36px,10.5vw,65px)}
+ p{max-width:32ch;margin-top:14px}
+ a{height:56px;padding:0 25px}
+ .numbers{width:100%}
+}
+@media(max-height:600px) and (orientation:landscape){
+ header{height:60px}.stage{min-height:200px}.numbers{width:min(95%,126svh)}
+ .message{flex-direction:row;align-items:center;padding:22px 0;gap:15px}
+ h1{font-size:34px}p{font-size:14px;margin-top:8px}a{height:48px;font-size:14px;padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){.four{animation:none}a,a svg,#motion span{transition:none}}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h1>404</h1>
-    <h2>Oops! Page Not Found</h2>
-    <p>The page you are looking for might have been removed or is temporarily unavailable.</p>
-    <a href="/">Go Back Home</a>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="-20 -20 40 40" stroke="currentColor" stroke-width="5.5">
+<path d="M-20 0H20M0-20V20M-17.32-10L17.32 10M-10-17.32L10 17.32M-17.32 10L17.32-10M-10 17.32L10-17.32"/>
+</svg>Error 404</div>
+<button id="motion" type="button" aria-label="Pause animation">Motion<span><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg></span></button>
+</header>
+<div class="stage">
+<div class="numbers">
+<svg class="four" aria-hidden="true" viewBox="0 0 320 320">
+<path id="digit" fill-rule="evenodd" d="M0 194L148 0H276V185H320V257H276V320H184V257H0ZM87 185H184V58Z"/>
+</svg>
+<button id="ring" type="button" aria-label="Spin the zero" title="Spin the zero"><canvas aria-hidden="true"></canvas></button>
+<svg class="four" aria-hidden="true" viewBox="0 0 320 320"><use href="#digit"/></svg>
 </div>
+</div>
+<section class="message">
+<div><h1>Page not found<span>.</span></h1>
+<p>This page may have moved or no longer exists.</p></div>
+<a href="https://github.com/thwaha-pp/error" id="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12H2m9-9-9 9 9 9"/></svg>View on GitHub</a>
+</section>
+</main>
+<script>
 
+const motion=document.querySelector('#motion'), ring=document.querySelector('#ring');
+const canvas=ring.querySelector('canvas'),ctx=canvas.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const {sin,cos,PI}=Math;
+let paused=reduced.matches, t=0, last=0, frame, spin=-5, x=0, y=0, targetX=0, targetY=0;
+
+// Each fin is a circular cross-section of a moving 3D loop.
+// Project its two basis vectors onto the screen to draw the ellipse.
+function draw(){
+ const size=canvas.width;
+ ctx.setTransform(size,0,0,size,size/2,size/2);
+ ctx.clearRect(-.5,-.5,1,1);
+ const progress=Math.min(1,(t-spin)/1.65);
+ const rotation=progress**2*(3-2*progress)*PI*2;
+ const pitch=.32+.23*sin(t*.86)+y*.53;
+ const yaw=-.44+.24*sin(t*.65)+x*.56+rotation;
+ const roll=-.68+.28*sin(t*.55)+rotation;
+ const cp=cos(pitch),sp=sin(pitch),cy=cos(yaw),sy=sin(yaw),cr=cos(roll),sr=sin(roll);
+ function rotate(a,b,c){
+   const v=b*cp-c*sp,z=b*sp+c*cp,u=a*cy+z*sy;
+   return [u*cr-v*sr,u*sr+v*cr,z*cy-a*sy]
+ }
+ const count=canvas.width<330?86:138, fins=[];
+ for(let i=0;i<count;i++){
+   const a=2*PI*i/count+t*.22;
+   const u=cos(a),v=sin(a),wave=a*3-t*1.45;
+   const radius=.293+.009*cos(wave);
+   const center=rotate(radius*u,radius*v,.046*sin(2*a-t*.83));
+   const axis=rotate(u,v,0),normal=rotate(0,0,1);
+   const r=.125+.012*sin(wave);
+   fins.push({center,axis,normal,r,a})
+ }
+ fins.sort((a,b)=>a.center[2]-b.center[2]);
+ for(const {center:[px,py,z],axis:A,normal:B,r,a} of fins){
+   const scale=1/(1-z*.31),d=r*scale;
+   const light=Math.max(0,Math.min(1,.55+z*.85-py*.65-px*.28));
+   ctx.setTransform(size*d*A[0],size*d*A[1],size*d*B[0],size*d*B[1],size*(.5+px*scale),size*(.5+py*scale));
+   const grad=ctx.createLinearGradient(-1,-.7,1,.7);
+   grad.addColorStop(0,'#581000');
+   grad.addColorStop(.25,'#be2600');
+   grad.addColorStop(.65,'rgb(255,'+Math.round(43+light*54)+',4)');
+   grad.addColorStop(1,'rgb(255,'+Math.round(75+light*96)+',46)');
+   ctx.fillStyle=grad;
+   ctx.beginPath();ctx.arc(0,0,1,0,2*PI);ctx.fill();
+   ctx.setTransform(size,0,0,size,size/2,size/2);
+   ctx.lineWidth=.0029;
+   ctx.strokeStyle='rgba(91,16,0,.87)';ctx.stroke();
+   ctx.lineWidth=.00135;ctx.strokeStyle='rgba(255,157,62,.9)';ctx.stroke()
+ }
+}
+function resize(){
+ const s=Math.ceil(ring.clientWidth*Math.min(2.5,Math.max(1.5,devicePixelRatio)));
+ canvas.width=canvas.height=s;draw()
+}
+function tick(now){
+ const dt=Math.min(.045,(now-last)/1000);last=now;t+=dt;
+ x+=(targetX-x)*(1-Math.exp(-dt*5));y+=(targetY-y)*(1-Math.exp(-dt*5));
+ draw();frame=requestAnimationFrame(tick)
+}
+function setPaused(value){
+ paused=value;cancelAnimationFrame(frame);
+ document.body.classList.toggle('paused',paused);
+ motion.setAttribute('aria-label',paused?'Play animation':'Pause animation');
+ motion.querySelector('path').setAttribute('d',paused?'M3 1L15 8 3 15Z':'M4 2h3v12H4zm5 0h3v12H9z');
+ if(!paused){last=performance.now();frame=requestAnimationFrame(tick)}
+}
+motion.onclick=()=>setPaused(!paused);
+ring.onclick=()=>{if(paused)setPaused(false);if(t-spin>=1.65)spin=t};
+window.addEventListener('pointermove',e=>{targetX=e.clientX/innerWidth-.5;targetY=e.clientY/innerHeight-.5});
+document.documentElement.onpointerleave=()=>{targetX=targetY=0};
+reduced.onchange=e=>setPaused(e.matches);
+window.addEventListener('resize',resize);
+resize();setPaused(paused);
+</script>
 </body>
 </html>
+
+
+
